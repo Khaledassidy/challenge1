@@ -47,15 +47,12 @@ class MyPostFragment : Fragment() {
     private val viewmodel: MyPostsViewModel by viewModels()
 
 
-
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
-
                 MyPostScreen()
             }
         }
@@ -65,9 +62,12 @@ class MyPostFragment : Fragment() {
 
     @Composable
     fun MyPostScreen() {
-        viewmodel.onEvent(MyPostsEvent.LoadPosts)
-        val state =viewmodel.state.collectAsState()
-        val snackbarHostState = remember { SnackbarHostState() }
+        val state = viewmodel.state.collectAsState()
+        val snackbarHostState = remember { SnackbarHostState() } // Remember snackbar state
+
+        LaunchedEffect(Unit) {
+            viewmodel.onEvent(MyPostsEvent.LoadPosts)
+        }
 
         LaunchedEffect(true) {
             viewmodel.effect.collect { effect ->
@@ -78,21 +78,24 @@ class MyPostFragment : Fragment() {
         }
 
         Scaffold(
+            modifier = Modifier.fillMaxSize(),
             snackbarHost = { SnackbarHost(snackbarHostState) }
-        ) { padding ->
-            Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+        ) { it ->
+            it
+            Box(modifier = Modifier.fillMaxSize()) {
                 if (state.value.isLoading) {
-                   CircularProgressIndicator(
+                    CircularProgressIndicator(
                         modifier = Modifier
                             .size(48.dp)
-                            .align(Alignment.Center)
+                            .align(Alignment.Center),
+                        color = Color(0xFF005DAC)
                     )
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        itemsIndexed(state.value.posts) { _,post ->
+                        itemsIndexed(state.value.posts) { _, post ->
                             PostItem(post) { viewmodel.onEvent(MyPostsEvent.OnPostSelected(it)) }
                         }
                     }
@@ -102,7 +105,9 @@ class MyPostFragment : Fragment() {
                     Text(
                         text = errorMsg,
                         color = Color.Red,
-                        modifier = Modifier.align(Alignment.TopCenter).padding(16.dp)
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(16.dp)
                     )
                 }
             }

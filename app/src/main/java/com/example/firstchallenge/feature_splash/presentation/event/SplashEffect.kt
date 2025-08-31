@@ -6,6 +6,4 @@ sealed class SplashEffect {
     data object NavigateToLogin : SplashEffect()
     data class ShowError(val message: String) : SplashEffect()
 
-
-
 }

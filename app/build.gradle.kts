@@ -1,13 +1,10 @@
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id ("com.google.devtools.ksp")
+    id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
     kotlin("plugin.serialization") version "2.0.21"
     id("org.jetbrains.kotlin.plugin.compose") version "2.0.21"
-
-
 
 
 }
@@ -30,7 +27,7 @@ android {
 
     buildFeatures {
         viewBinding = true
-        compose =true
+        compose = true
 
     }
 
@@ -73,11 +70,11 @@ dependencies {
     implementation(libs.core.splashscreen)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
-    implementation (libs.androidx.lifecycle.viewmodel.ktx)
-    implementation (libs.androidx.lifecycle.livedata.ktx)
-    implementation (libs.androidx.lifecycle.runtime.ktx)
-    implementation (libs.androidx.security.crypto.v110alpha06)
-    implementation (libs.androidx.lifecycle.viewmodel.ktx.v280)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.security.crypto.v110alpha06)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx.v280)
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
     implementation(libs.androidx.navigation.compose)
@@ -86,21 +83,12 @@ dependencies {
     implementation(libs.androidx.navigation.dynamic.features.fragment)
     androidTestImplementation(libs.androidx.navigation.testing)
     implementation(libs.kotlinx.serialization.json)
-    implementation (libs.androidx.ui)
-    implementation (libs.androidx.ui.tooling)
-    implementation (libs.androidx.foundation)
-    implementation (libs.androidx.material3)
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.tooling)
+    implementation(libs.androidx.foundation)
+    implementation(libs.androidx.material3)
     implementation(libs.okhttp.v4110)
     implementation(libs.logging.interceptor.v4110)
-
-
-
-
-
-
-
-
-
 
 
 }

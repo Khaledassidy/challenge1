@@ -34,16 +34,13 @@ object AppModule {
     @Provides
     @Singleton
     fun provideMasterKey(@ApplicationContext context: Context): MasterKey {
-        return MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
+        return MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build()
     }
 
     @Provides
     @Singleton
     fun provideEncryptedSharedPreferences(
-        @ApplicationContext context: Context,
-        masterKey: MasterKey
+        @ApplicationContext context: Context, masterKey: MasterKey
     ): SharedPreferences {
         return EncryptedSharedPreferences.create(
             context,
@@ -81,16 +78,15 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideLoginUseCase(repository:LoginRepository) = LoginUseCase(repository)
+    fun provideLoginUseCase(repository: LoginRepository) = LoginUseCase(repository)
 
     @Provides
     @Singleton
-    fun provideSplashUseCase(repository:SplashRepository) = SplashUseCase(repository)
+    fun provideSplashUseCase(repository: SplashRepository) = SplashUseCase(repository)
 
     @Provides
     @Singleton
     fun provideGetUserUseCase(repository: HomeRepository) = GetUserUseCase(repository)
-
 
 
     @Provides

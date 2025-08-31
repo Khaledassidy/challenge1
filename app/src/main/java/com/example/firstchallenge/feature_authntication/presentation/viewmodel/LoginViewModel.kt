@@ -8,6 +8,7 @@ import com.example.firstchallenge.feature_authntication.presentation.event.Login
 import com.example.firstchallenge.feature_authntication.presentation.event.LoginEvent
 import com.example.firstchallenge.feature_authntication.presentation.state.UserState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -19,8 +20,6 @@ import javax.inject.Inject
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase
 ) : ViewModel() {
-
-
 
 
     private val _state = MutableStateFlow(UserState())
@@ -37,38 +36,23 @@ class LoginViewModel @Inject constructor(
     fun login(user: User) {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoggingIn = true)
+            delay(1500L)
 
             val result = loginUseCase(user)
 
-            result
-                .onSuccess {
-                    _state.value = _state.value.copy(
-                        isLoggingIn = false,
-                        isLoggedIn = true,
-                        user = user
-                    )
-                    _effect.emit(LoginEffect.NavigateToMain)
-                }
-                .onFailure { error ->
-                    _state.value = _state.value.copy(
-                        isLoggingIn = false,
-                        isLoggedIn = false
-                    )
-                    _effect.emit(LoginEffect.ShowError(error.message ?: "Login failed"))
-                }
+            result.onSuccess {
+                _state.value = _state.value.copy(
+                    isLoggingIn = false, isLoggedIn = true, user = user
+                )
+                _effect.emit(LoginEffect.NavigateToMain)
+            }.onFailure { error ->
+                _state.value = _state.value.copy(
+                    isLoggingIn = false, isLoggedIn = false
+                )
+                _effect.emit(LoginEffect.ShowError(error.message ?: "Login failed"))
+            }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
 
 
 }

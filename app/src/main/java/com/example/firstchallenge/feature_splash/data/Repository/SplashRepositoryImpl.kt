@@ -6,9 +6,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SplashRepositoryImpl@Inject constructor(private val prefsManager: PrefsManager) :SplashRepository{
+class SplashRepositoryImpl @Inject constructor(private val prefsManager: PrefsManager) :
+    SplashRepository {
 
     override suspend fun isLoggedIn(): Result<Boolean> = runCatching {
-         prefsManager.checkLogin()
+        prefsManager.checkLogin()
     }
 }

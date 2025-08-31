@@ -7,6 +7,7 @@ import com.example.firstchallenge.feature_home.domain.usecase.LogoutUseCase
 import com.example.firstchallenge.feature_home.presentation.event.HomeEffect
 import com.example.firstchallenge.feature_home.presentation.state.HomeState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -19,8 +20,6 @@ class MainViewmodel @Inject constructor(
     private val getUserUseCase: GetUserUseCase,
     private val logoutUseCase: LogoutUseCase
 ) : ViewModel() {
-
-
 
 
     private val _state = MutableStateFlow(HomeState())
@@ -50,6 +49,7 @@ class MainViewmodel @Inject constructor(
     fun logout() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
+            delay(1500L)
             logoutUseCase(Unit).onSuccess {
                 _state.value = _state.value.copy(
                     user = null,
@@ -62,9 +62,6 @@ class MainViewmodel @Inject constructor(
             }
         }
     }
-
-
-
 
 
 }

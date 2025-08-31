@@ -12,8 +12,9 @@
     <string name="my_posts">My Posts</string>
     <string name="my_profile">My Profile</string>
     <string name="settings">Settings</string>
-    <string name="logout">logout</string>
+    <string name="logout">Logout</string>
     <string name="enter_your_name">Enter your Name</string>
     <string name="last_name">last name</string>
     <string name="name">Name</string>
+    <string name="loading">Loading...</string>
 </resources>

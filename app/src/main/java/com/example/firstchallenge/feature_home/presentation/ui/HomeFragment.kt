@@ -17,7 +17,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import com.example.firstchallenge.feature_home.presentation.viewmodel.MainViewmodel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -46,7 +45,7 @@ class HomeFragment : Fragment() {
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    when{
+                    when {
                         isLoading -> Text(
                             text = "Loading...",
                             style = TextStyle(
@@ -55,7 +54,8 @@ class HomeFragment : Fragment() {
                                 fontWeight = FontWeight.Medium
                             )
                         )
-                        user!=null-> Text(
+
+                        user != null -> Text(
                             text = "Welcome ${user.email}",
                             style = TextStyle(
                                 color = Color.Black,

@@ -14,12 +14,12 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class MyPostsViewModel  @Inject constructor(private val getMyPostsUseCase: GetMyPostsUseCase):ViewModel(){
+class MyPostsViewModel @Inject constructor(private val getMyPostsUseCase: GetMyPostsUseCase) :
+    ViewModel() {
 
     private val _state = MutableStateFlow(MyPostsState())
     val state: StateFlow<MyPostsState> = _state.asStateFlow()
@@ -40,25 +40,26 @@ class MyPostsViewModel  @Inject constructor(private val getMyPostsUseCase: GetMy
 
         }
     }
+
     private fun fetchPosts() {
         viewModelScope.launch {
-            _state.value=_state.value.copy(isLoading = true)
-           val result= getMyPostsUseCase(Unit)
-               result.onSuccess {
-                _state.value=_state.value.copy(
+            _state.value = _state.value.copy(isLoading = true)
+            val result = getMyPostsUseCase(Unit)
+            result.onSuccess {
+                _state.value = _state.value.copy(
                     isLoading = false,
                     posts = result.getOrThrow(),
                     error = null
                 )
 
             }.onFailure { throwable ->
-                   _state.value = _state.value.copy(
-                       isLoading = false,
-                       posts = emptyList(),
-                       error = throwable.message
-                   )
+                _state.value = _state.value.copy(
+                    isLoading = false,
+                    posts = emptyList(),
+                    error = throwable.message
+                )
 
-               }
+            }
 
 
         }
@@ -67,5 +68,4 @@ class MyPostsViewModel  @Inject constructor(private val getMyPostsUseCase: GetMy
     }
 
 
-
-    }
+}

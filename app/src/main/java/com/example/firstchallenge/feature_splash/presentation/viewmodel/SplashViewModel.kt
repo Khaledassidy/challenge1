@@ -17,9 +17,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SplashViewModel @Inject constructor(
     private val splashUseCase: SplashUseCase
-): ViewModel() {
-
-
+) : ViewModel() {
 
 
     private val _state = MutableStateFlow(LoginCheckState())
@@ -30,9 +28,6 @@ class SplashViewModel @Inject constructor(
     init {
         checkLogin()
     }
-
-
-
 
 
     private fun checkLogin() {
@@ -61,10 +56,6 @@ class SplashViewModel @Inject constructor(
             }
         }
     }
-
-
-
-
 
 
 }

@@ -36,9 +36,6 @@ class MyProfileFragment : Fragment() {
     private val viewmodel: MainViewmodel by activityViewModels()
 
 
-
-
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -77,7 +74,6 @@ class MyProfileFragment : Fragment() {
     fun PreviewProfileScreen() {
         ProfileScreen(User("khaledassidi241@gmail.com", "Kotlin123", "Khaled", "Assidi"))
     }
-
 
 
 }
