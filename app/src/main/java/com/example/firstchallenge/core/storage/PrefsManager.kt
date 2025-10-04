@@ -28,7 +28,7 @@ class PrefsManager @Inject constructor(
             putString(KEY_USER_LASTNAME, user.lastName)
             putString(KEY_USER_EMAIL, user.email)
             putString(KEY_USER_PASSWORD, user.password)
-            putBoolean(KEY_IS_LOGGED_IN, true)
+              putBoolean(KEY_IS_LOGGED_IN, true)
             apply()
         }
     }
